@@ -1,14 +1,12 @@
 #pragma once
 #include <utility>
-
-// Cola de prioridad (Min-Heap) usada por A* para extraer el estado con menor f(n)
+// Cola de prioridad usada por A* para extraer el estado con menor 
 template <typename T>
 class ColaPrioridad {
 private:
     T* datos;
     int cant;
     int cap;
-
     // Flota un nodo hacia arriba para mantener el minimo en la raiz
     void subir(int i) {
         while (i > 0) {
@@ -18,7 +16,6 @@ private:
             i = padre;
         }
     }
-
     // Hunde un nodo hacia abajo tras extraer la raiz
     void bajar(int i) {
         while (true) {
@@ -32,7 +29,6 @@ private:
             i = menor;
         }
     }
-
     void crecer() {
         int nuevaCapacidad = cap * 2;
         T* nuevo = new T[nuevaCapacidad];
@@ -41,20 +37,17 @@ private:
         datos = nuevo;
         cap = nuevaCapacidad;
     }
-
 public:
     ColaPrioridad() : datos(new T[64]), cant(0), cap(64) {}
     ~ColaPrioridad() { delete[] datos; }
     ColaPrioridad(const ColaPrioridad&) = delete;
     ColaPrioridad& operator=(const ColaPrioridad&) = delete;
-
     // Inserta un estado en la cola de prioridad
     void insertar(const T& elemento) {
         if (cant == cap) crecer();
         datos[cant] = elemento;
         subir(cant++);
     }
-
     // Extrae el estado con menor costo estimado f(n)
     bool extraerMinimo(T& salida) {
         if (cant == 0) return false;
@@ -63,7 +56,6 @@ public:
         if (cant > 0) bajar(0);
         return true;
     }
-
     bool estaVacia() const { return cant == 0; }
     int tamano() const { return cant; }
     void vaciar() { cant = 0; }
