@@ -83,6 +83,19 @@
     <Allegro_AddonColor>true</Allegro_AddonColor>
     <Allegro_AddonVideo>true</Allegro_AddonVideo>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Allegro_AddonImage>true</Allegro_AddonImage>
+    <Allegro_AddonTTF>true</Allegro_AddonTTF>
+    <Allegro_AddonPrimitives>true</Allegro_AddonPrimitives>
+    <Allegro_AddonAudio>true</Allegro_AddonAudio>
+    <Allegro_AddonAcodec>true</Allegro_AddonAcodec>
+    <Allegro_AddonPhysfs>true</Allegro_AddonPhysfs>
+    <Allegro_AddonDialog>true</Allegro_AddonDialog>
+    <Allegro_AddonMemfile>true</Allegro_AddonMemfile>
+    <Allegro_AddonFont>true</Allegro_AddonFont>
+    <Allegro_AddonColor>true</Allegro_AddonColor>
+    <Allegro_AddonVideo>true</Allegro_AddonVideo>
+  </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
@@ -155,22 +168,29 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\..\Downloads\ArbolA.h" />
-    <ClInclude Include="..\..\..\..\Downloads\Arreglo_Dinamico.h" />
-    <ClInclude Include="..\..\..\..\Downloads\Cola_Prioridad.h" />
-    <ClInclude Include="..\..\..\..\Downloads\Estado.h" />
-    <ClInclude Include="..\..\..\..\Downloads\Heuristica.h" />
-    <ClInclude Include="..\..\..\..\Downloads\Lista_Ligada.h" />
-    <ClInclude Include="..\..\..\..\Downloads\Pila.h" />
-    <ClInclude Include="..\..\..\..\Downloads\Solucion.h" />
-    <ClInclude Include="..\..\..\..\Downloads\Tablas_Hash.h" />
+    <ClInclude Include="ArbolA.h" />
+    <ClInclude Include="Arreglo_Dinamico.h" />
+    <ClInclude Include="Cola_Prioridad.h" />
+    <ClInclude Include="Estado.h" />
+    <ClInclude Include="Heuristica.h" />
+    <ClInclude Include="Lista_Ligada.h" />
+    <ClInclude Include="Pila.h" />
+    <ClInclude Include="Solucion.h" />
+    <ClInclude Include="Tablas_Hash.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\..\..\Downloads\Estado.cpp" />
-    <ClCompile Include="..\..\..\..\Downloads\Heuristica.cpp" />
-    <ClCompile Include="..\..\..\..\Downloads\main(1).cpp" />
-    <ClCompile Include="..\..\..\..\Downloads\Solucion.cpp" />
-    <ClCompile Include="..\..\..\..\Downloads\Tablas_Hash.cpp" />
+    <ClCompile Include="Estado.cpp" />
+    <ClCompile Include="Heuristica.cpp" />
+    <ClCompile Include="main(1).cpp" />
+    <ClCompile Include="Solucion.cpp" />
+    <ClCompile Include="Tablas_Hash.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="fondo2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <Media Include="smb_stomp.wav" />
+    <Media Include="smb_world_clear.wav" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

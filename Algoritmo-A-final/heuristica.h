@@ -1,25 +1,33 @@
 #pragma once
-// define el calculo que estima que tan lejos esta el tablero de la meta
+#include "Estado.h"
+
+// Clase base abstracta que define el calculo heuristico h(n) para el algoritmo A*
 class Heuristica {
 public:
-	virtual ~Heuristica() {}
-	virtual int calcular(const Estado& meta) const = 0;
-	virtual const char* nombre() const = 0;
+    virtual ~Heuristica() {}
+    virtual int calcular(const Estado& actual, const Estado& meta) const = 0;
+    virtual const char* nombre() const = 0;
 };
-class Manhattan :public Heuristica {
+
+// Heuristica Distancia Manhattan: suma de distancias verticales y horizontales
+class Manhattan : public Heuristica {
 public:
-	int calcular(const Estado& actual, const Estado& meta) const override;
-	const char* nombre() const override { return"Distancia Manhattan"; }
+    int calcular(const Estado& actual, const Estado& meta) const override;
+    const char* nombre() const override { return "Distancia Manhattan"; }
 };
-class HeuristicaCeo :public Heuristica {
+
+// Heuristica Cero: convierte A* en busqueda de costo uniforme
+class HeuristicaCero : public Heuristica {
 public:
-	int calcular(const Estado&, const Estado&) const override {
-		return 0;
-	}
-	const char* nombre()const override { return "h=0"; }
+    int calcular(const Estado&, const Estado&) const override {
+        return 0;
+    }
+    const char* nombre() const override { return "h = 0"; }
 };
-class Hamming :public Heuristica {
+
+// Heuristica Hamming: cuenta cuantas piezas estan mal colocadas
+class Hamming : public Heuristica {
 public:
-	int calcular(const Estado& actual, const Estado& meta) const override;
-	const char* nombre()const override { return"Piezas mal colocadas"; }
+    int calcular(const Estado& actual, const Estado& meta) const override;
+    const char* nombre() const override { return "Piezas mal colocadas"; }
 };

@@ -18,49 +18,62 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\..\Downloads\Estado.h">
+    <ClInclude Include="ArbolA.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\..\Downloads\Cola_Prioridad.h">
+    <ClInclude Include="Arreglo_Dinamico.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\..\Downloads\Arreglo_Dinamico.h">
+    <ClInclude Include="Cola_Prioridad.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\..\Downloads\ArbolA.h">
+    <ClInclude Include="Estado.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\..\Downloads\Tablas_Hash.h">
+    <ClInclude Include="Heuristica.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\..\Downloads\Solucion.h">
+    <ClInclude Include="Lista_Ligada.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\..\Downloads\Pila.h">
+    <ClInclude Include="Pila.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\..\Downloads\Lista_Ligada.h">
+    <ClInclude Include="Solucion.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\..\..\Downloads\Heuristica.h">
+    <ClInclude Include="Tablas_Hash.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\..\..\..\Downloads\main(1).cpp">
+    <ClCompile Include="Estado.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\..\Downloads\Heuristica.cpp">
+    <ClCompile Include="Heuristica.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\..\Downloads\Estado.cpp">
+    <ClCompile Include="main(1).cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\..\Downloads\Tablas_Hash.cpp">
+    <ClCompile Include="Solucion.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\..\..\Downloads\Solucion.cpp">
+    <ClCompile Include="Tablas_Hash.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="fondo2.jpg">
+      <Filter>Source Files</Filter>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <Media Include="smb_stomp.wav">
+      <Filter>Source Files</Filter>
+    </Media>
+    <Media Include="smb_world_clear.wav">
+      <Filter>Source Files</Filter>
+    </Media>
   </ItemGroup>
 </Project>

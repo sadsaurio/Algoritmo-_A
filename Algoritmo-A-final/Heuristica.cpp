@@ -1,27 +1,22 @@
 #include "Heuristica.h"
-#include <cstdlib>
+#include <cmath>
 
 int Manhattan::calcular(const Estado& actual, const Estado& meta) const {
-    int distanciaTotal = 0;
-    for (int ficha = 1; ficha <= 8; ficha++) {
-        int posActual = actual.posicionDe(ficha);
-        int posMeta = meta.posicionDe(ficha);
-
-        int filaA = posActual / 3, colA = posActual % 3;
-        int filaM = posMeta / 3, colM = posMeta % 3;
-
-        distanciaTotal += std::abs(filaA - filaM) + std::abs(colA - colM);
+    int distancia = 0;
+    for (int i = 0; i < 9; i++) {
+        int val = actual.obtenerCelda(i);
+        if (val == 0) continue;
+        int posMeta = meta.posicionDe(val);
+        distancia += std::abs((i / 3) - (posMeta / 3)) + std::abs((i % 3) - (posMeta % 3));
     }
-    return distanciaTotal;
+    return distancia;
 }
 
 int Hamming::calcular(const Estado& actual, const Estado& meta) const {
     int malColocadas = 0;
     for (int i = 0; i < 9; i++) {
-        int ficha = actual.obtenerCelda(i);
-        if (ficha != 0 && ficha != meta.obtenerCelda(i)) {
-            malColocadas++;
-        }
+        int val = actual.obtenerCelda(i);
+        if (val != 0 && val != meta.obtenerCelda(i)) malColocadas++;
     }
     return malColocadas;
 }
