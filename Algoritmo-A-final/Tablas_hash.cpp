@@ -1,15 +1,12 @@
 #include "Tablas_Hash.h"
-
 int TablaHash::indiceDe(long clave) const {
     long absClave = clave < 0 ? -clave : clave;
     return static_cast<int>(absClave % numCubetas);
 }
-
 TablaHash::TablaHash(int cubetasInici) : numCubetas(cubetasInici), numElementos(0) {
     cubetas = new Nodo * [numCubetas];
     for (int i = 0; i < numCubetas; i++) cubetas[i] = nullptr;
 }
-
 TablaHash::~TablaHash() {
     for (int i = 0; i < numCubetas; i++) {
         Nodo* actual = cubetas[i];
@@ -21,7 +18,6 @@ TablaHash::~TablaHash() {
     }
     delete[] cubetas;
 }
-
 bool TablaHash::obtener(long clave, int& valor) const {
     int idx = indiceDe(clave);
     Nodo* actual = cubetas[idx];
@@ -34,7 +30,6 @@ bool TablaHash::obtener(long clave, int& valor) const {
     }
     return false;
 }
-
 void TablaHash::poner(long clave, int valor) {
     int idx = indiceDe(clave);
     Nodo* actual = cubetas[idx];
@@ -49,7 +44,6 @@ void TablaHash::poner(long clave, int valor) {
     cubetas[idx] = nuevo;
     numElementos++;
 }
-
 bool TablaHash::eliminar(long clave) {
     int idx = indiceDe(clave);
     Nodo* actual = cubetas[idx];
