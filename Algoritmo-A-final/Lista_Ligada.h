@@ -1,7 +1,6 @@
 #pragma once
 #include <utility>
 #include <stdexcept>
-
 // Lista simplemente ligada usada para guardar, acumular y ordenar puntuaciones
 template <typename T>
 class Lista_Ligada {
@@ -14,13 +13,11 @@ private:
     Nodo* cabeza;
     Nodo* cola;
     int cant;
-
 public:
     Lista_Ligada() : cabeza(nullptr), cola(nullptr), cant(0) {}
     ~Lista_Ligada() { vaciar(); }
     Lista_Ligada(const Lista_Ligada&) = delete;
     Lista_Ligada& operator=(const Lista_Ligada&) = delete;
-
     // Agrega un nuevo nodo al final de la lista
     void agregar(const T& dato) {
         Nodo* nuevo = new Nodo(dato);
@@ -31,7 +28,6 @@ public:
         }
         cant++;
     }
-
     // Devuelve referencia modificable al elemento en el indice dado
     T& obtener(int indice) {
         if (indice < 0 || indice >= cant) {
@@ -41,7 +37,6 @@ public:
         for (int i = 0; i < indice; i++) actual = actual->sig;
         return actual->dato;
     }
-
     const T& obtener(int indice) const {
         if (indice < 0 || indice >= cant) {
             throw std::out_of_range("Indice fuera de rango");
@@ -50,17 +45,13 @@ public:
         for (int i = 0; i < indice; i++) actual = actual->sig;
         return actual->dato;
     }
-
     int tamano() const { return cant; }
-
     template <typename F>
     void paraCada(F funcion) const {
         for (const Nodo* actual = cabeza; actual != nullptr; actual = actual->sig) {
             funcion(actual->dato);
         }
     }
-
-    // Libera todos los nodos
     void vaciar() {
         while (cabeza != nullptr) {
             Nodo* temporal = cabeza;
@@ -70,7 +61,6 @@ public:
         cola = nullptr;
         cant = 0;
     }
-
     // Ordena la lista usando Merge Sort de mayor a menor puntuacion
     void ordenar(bool (*precede)(const T&, const T&)) {
         cabeza = ordenarNodos(cabeza, precede);
@@ -98,7 +88,6 @@ private:
         *ultimo = (a != nullptr) ? a : b;
         return resultado;
     }
-
     static Nodo* ordenarNodos(Nodo* inicio, bool (*precede)(const T&, const T&)) {
         if (inicio == nullptr || inicio->sig == nullptr) return inicio;
         Nodo* lento = inicio;
